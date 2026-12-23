@@ -2,29 +2,29 @@
   "protocol_version": 2,
   "id": "xisu",
   "name": "西安外国语大学",
-  "description": "西安外国语大学教务系统（树维 EAMS）适配：在 App 内嵌浏览器完成统一身份认证 CAS 跳转登录后导入教务 Cookie，可同步整学期课表与考试安排。",
-  "version": "1.1.0",
+  "description": "西安外国语大学教务系统（树维 EAMS）适配：点「前往获取」会打开带 service 的统一身份认证跳转入口，登录成功后直接跳回教务首页；点「导入」回填教务 Cookie，即可同步整学期课表与考试安排。",
+  "version": "1.2.0",
   "maintainer": "dkgangge",
   "category": "school",
   "fields": [
     {
       "key": "cookie",
-      "label": "教务 Cookie（点「前往获取」完成跳转登录后导入）",
+      "label": "教务 Cookie（点「前往获取」跳转登录后导入）",
       "kind": "secret",
       "required": true,
       "group": "账号配置"
     },
     {
       "key": "baseUrl",
-      "label": "跳转登录入口（保持默认即可）",
+      "label": "统一身份认证跳转入口（保持默认，勿用师生服务中心）",
       "kind": "url",
       "required": true,
-      "default": "https://jwxt.xisu.edu.cn/eams/sso/login.action",
+      "default": "https://login.xisu.edu.cn/cas/login?service=https%3A%2F%2Fjwxt.xisu.edu.cn%2Feams%2Fsso%2Flogin.action%3FtargetUrl%3Dbase64aHR0cHM6Ly9qd3h0Lnhpc3UuZWR1LmNuL2VhbXMvaG9tZS5hY3Rpb24%3D",
       "group": "教务设置"
     }
   ],
   "defs": {
-    "eamsBase": "let u = trim(baseUrl); let i = indexOf(u, '/sso/login.action'); i > 0 ? substring(u, 0, i) : regexReplace(u, '/+$', '')",
+    "eamsBase": "'https://jwxt.xisu.edu.cn/eams'",
     "targetSchoolYear": "let y = int(substring(today(), 0, 4)); let mo = int(substring(today(), 5, 7)); let sy = mo >= 8 ? y : y - 1; str(sy) + '-' + str(sy + 1)",
     "targetTermName": "let mo = int(substring(today(), 5, 7)); (mo >= 3 && mo <= 7) ? '2' : '1'",
     "semesterEntries": "map(regexAll(body, '\\\\{id:\\\\s*(\\\\d+)\\\\s*,\\\\s*schoolYear:\\\\s*\"([^\"]+)\"\\\\s*,\\\\s*name:\\\\s*\"([^\"]+)\"', 0), fn(m) { {'id': regexFirst(m, 'id:\\\\s*(\\\\d+)', 1), 'schoolYear': regexFirst(m, 'schoolYear:\\\\s*\"([^\"]+)\"', 1), 'name': regexFirst(m, 'name:\\\\s*\"([^\"]+)\"', 1)} })",
